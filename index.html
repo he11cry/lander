@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Golden Tiger Casino — Pick a Chest, Win Your Bonus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#000;
+  --red:#c40000;
+  --gold:#ffc21c;
+  --gold-hot:#ffe066;
+  --gold-deep:#b87700;
+  --green:#4fbf26;
+  --green-dark:#2f8f12;
+  --white:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+body{
+  font-family:'PT Sans',Verdana,system-ui,sans-serif;
+  background:var(--black);
+  color:var(--white);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+body.shake-hard{animation:bodyshake .5s}
+@keyframes bodyshake{0%,100%{transform:translate(0,0)}20%{transform:translate(-6px,3px)}40%{transform:translate(6px,-3px)}60%{transform:translate(-4px,2px)}80%{transform:translate(4px,-2px)}}
+
+/* ---------- header ---------- */
+.strip{
+  text-align:center;
+  font-size:11px;font-weight:700;letter-spacing:.2em;
+  color:var(--white);
+  padding:7px 10px;
+  background:#000;
+}
+.topbar{
+  background:linear-gradient(180deg,#e00000 0%,#a80000 60%,#8a0000 100%);
+  border-top:2px solid var(--gold);
+  border-bottom:2px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;
+  padding:8px 12px;
+}
+.topbar img{height:48px;width:auto}
+
+/* ---------- layout ---------- */
+.wrap{width:100%;max-width:430px;margin:0 auto;padding:18px 14px 8px}
+section{margin-bottom:24px}
+.sec-title{
+  text-align:center;
+  font-family:'Alfa Slab One',serif;
+  font-size:17px;font-weight:400;letter-spacing:.04em;
+  color:var(--gold);text-transform:uppercase;
+  margin-bottom:12px;
+}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--red),transparent);margin:20px 0}
+
+/* ---------- offer headline ---------- */
+.offer-eyebrow{
+  text-align:center;font-size:15px;font-weight:700;letter-spacing:.26em;
+  color:var(--white);text-transform:uppercase;
+}
+h1{
+  font-family:'Alfa Slab One',serif;
+  text-align:center;text-transform:uppercase;
+  font-size:clamp(34px,10.4vw,46px);
+  line-height:1.04;margin-top:8px;
+  font-weight:400;
+  color:var(--gold);
+  -webkit-text-stroke:1.5px #7a0000;
+  text-shadow:0 3px 0 #5a0000, 0 6px 14px rgba(0,0,0,.9);
+}
+h1 .line2{font-size:.74em;display:block}
+.sub{
+  text-align:center;font-size:17px;font-weight:700;line-height:1.45;
+  color:#ffe9a8;margin-top:12px;
+}
+.sub b{color:var(--gold)}
+
+/* ---------- keys ---------- */
+.chances{
+  margin:16px auto 4px;width:max-content;
+  display:flex;align-items:center;gap:10px;
+  background:linear-gradient(180deg,#1a0b00,#0d0400);
+  border:1px solid var(--gold-deep);
+  border-radius:6px;padding:9px 18px;
+  box-shadow:0 0 14px rgba(255,194,28,.15);
+}
+.chances .label{font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+.keys{display:flex;gap:8px}
+.key{
+  width:24px;height:24px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,var(--gold-hot),var(--gold) 55%,var(--gold-deep));
+  border:1px solid #6e4a00;
+  box-shadow:0 0 8px rgba(255,194,28,.6);
+  transition:all .3s;
+}
+.key.used{background:#231a08;box-shadow:none;transform:scale(.85);border-color:#3a2d10}
+
+/* ---------- status ---------- */
+.status{
+  min-height:56px;text-align:center;
+  font-size:19px;font-weight:700;line-height:1.3;
+  display:flex;align-items:center;justify-content:center;
+  padding:6px;
+}
+.status.pop{animation:statuspop .4s}
+@keyframes statuspop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.status.miss{color:#ff8a8a}
+.status.tension{color:var(--gold-hot)}
+.status.win{color:var(--gold-hot);text-shadow:0 0 14px rgba(255,194,28,.6)}
+
+/* ---------- chest grid ---------- */
+.gridframe{
+  border:2px solid var(--gold-deep);
+  border-radius:10px;
+  background:radial-gradient(140% 100% at 50% 0%, #2a0000 0%, #150000 55%, #0a0000 100%);
+  padding:12px;
+  box-shadow:inset 0 0 30px rgba(0,0,0,.8), 0 0 24px rgba(196,0,0,.25);
+  position:relative;
+  transition:box-shadow .4s;
+}
+.gridframe.hot{box-shadow:inset 0 0 30px rgba(0,0,0,.8), 0 0 44px rgba(255,194,28,.55)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.chest{
+  aspect-ratio:1/1;
+  border:1px solid rgba(255,194,28,.28);
+  border-radius:8px;
+  background:linear-gradient(180deg,rgba(255,194,28,.08) 0%,rgba(0,0,0,.5) 100%);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;position:relative;
+  transition:transform .15s, opacity .4s, filter .4s;
+  overflow:visible;
+}
+.chest:active{transform:scale(.92)}
+.chest svg{width:78%;height:78%;pointer-events:none}
+.chest.pulse{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:none}50%{box-shadow:0 0 16px rgba(255,194,28,.45)}}
+.chest.dimmed{opacity:.28;filter:grayscale(.6)}
+.chest.opened{cursor:default;background:rgba(0,0,0,.55)}
+.chest.rattle{animation:rattle .14s linear infinite}
+@keyframes rattle{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-3px,1px) rotate(-2.5deg)}50%{transform:translate(3px,-1px) rotate(2.5deg)}75%{transform:translate(-2px,-1px) rotate(-1.5deg)}}
+.chest.rattle-hard{animation:rattlehard .09s linear infinite}
+@keyframes rattlehard{0%{transform:translate(0,0) rotate(0) scale(1.05)}25%{transform:translate(-5px,2px) rotate(-4deg) scale(1.05)}50%{transform:translate(5px,-2px) rotate(4deg) scale(1.05)}75%{transform:translate(-4px,-2px) rotate(-3deg) scale(1.05)}}
+.chest.glowing{box-shadow:0 0 26px rgba(255,194,28,.8);border-color:var(--gold)}
+.chest.slam{animation:slam .3s}
+@keyframes slam{0%{transform:scale(1.12)}50%{transform:scale(.88)}100%{transform:scale(1)}}
+.chest.winner{animation:winpop .7s;box-shadow:0 0 40px rgba(255,194,28,1)!important;border-color:var(--gold);z-index:5}
+@keyframes winpop{0%{transform:scale(1)}30%{transform:scale(1.28)}55%{transform:scale(1.05)}75%{transform:scale(1.18)}100%{transform:scale(1.1)}}
+.chest .tag{
+  position:absolute;bottom:4px;left:50%;transform:translateX(-50%);
+  font-size:10.5px;font-weight:700;letter-spacing:.05em;
+  padding:2px 8px;border-radius:4px;
+  opacity:0;transition:opacity .25s;white-space:nowrap;z-index:2;
+}
+.chest.opened .tag{opacity:1}
+.tag.empty{background:rgba(196,0,0,.5);color:#ffc7c7}
+.tag.prize{background:var(--gold);color:#3a2000}
+
+/* gold flash overlay */
+.flash{
+  position:fixed;inset:0;z-index:55;pointer-events:none;
+  background:radial-gradient(circle at 50% 45%, rgba(255,224,102,.95) 0%, rgba(255,194,28,.6) 40%, transparent 75%);
+  opacity:0;
+}
+.flash.go{animation:flashgo .9s ease-out}
+@keyframes flashgo{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+
+/* ---------- hero video (now below game) ---------- */
+.hero-video{
+  border:2px solid var(--gold-deep);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 0 26px rgba(196,0,0,.35);
+}
+.hero-video video{width:100%;display:block;aspect-ratio:1/1;object-fit:cover}
+
+/* ---------- banners / carousel ---------- */
+.banner{
+  border:2px solid var(--gold-deep);
+  border-radius:10px;overflow:hidden;
+  box-shadow:0 0 18px rgba(196,0,0,.25);
+}
+.carousel{
+  position:relative;
+  border:2px solid var(--gold-deep);
+  border-radius:10px;overflow:hidden;
+  box-shadow:0 0 18px rgba(255,194,28,.2);
+}
+.carousel img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;transition:opacity .8s;
+}
+.carousel img.active{opacity:1;position:relative}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:10px}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.25);transition:background .3s}
+.dots i.on{background:var(--gold)}
+
+/* ---------- compact game rows ---------- */
+.games-row{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.games-row + .games-row{margin-top:7px}
+.games-row img{
+  width:100%;aspect-ratio:1/1;object-fit:cover;
+  border-radius:6px;border:1px solid rgba(255,194,28,.3);
+}
+.seemore{
+  text-align:center;margin-top:10px;
+  font-size:14px;font-weight:700;letter-spacing:.06em;
+  color:var(--white);
+}
+
+/* ---------- CTA ---------- */
+.cta{
+  display:block;width:100%;
+  padding:19px 12px;
+  border:2px solid #1e6b08;
+  border-radius:999px;
+  font-family:'PT Sans',sans-serif;
+  font-size:22px;font-weight:700;
+  color:var(--white);text-align:center;
+  text-shadow:0 1px 2px rgba(0,0,0,.5);
+  background:linear-gradient(180deg,#7ade4a 0%,var(--green) 45%,var(--green-dark) 100%);
+  box-shadow:0 5px 0 #1e5c07, 0 10px 24px rgba(79,191,38,.35);
+  text-decoration:none;
+  animation:ctapulse 1.6s ease-in-out infinite;
+}
+.cta:active{transform:translateY(3px);box-shadow:0 2px 0 #1e5c07}
+@keyframes ctapulse{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.cta.mid{margin-top:14px}
+
+/* ---------- footer ---------- */
+footer{
+  padding:16px 16px 24px;text-align:center;
+  font-size:12px;line-height:1.65;
+  color:rgba(255,255,255,.45);
+  border-top:1px solid rgba(255,194,28,.25);
+  background:#050200;
+}
+
+/* ---------- modal ---------- */
+.overlay{
+  position:fixed;inset:0;z-index:70;
+  background:rgba(0,0,0,.93);
+  display:flex;align-items:center;justify-content:center;
+  padding:18px;opacity:0;pointer-events:none;transition:opacity .35s;
+}
+.overlay.show{opacity:1;pointer-events:auto}
+.modal{
+  width:100%;max-width:364px;
+  background:radial-gradient(120% 100% at 50% 0%, #3a0000 0%, #1c0000 60%, #0d0000 100%);
+  border:2px solid var(--gold);
+  border-radius:14px;
+  padding:22px 18px 20px;
+  text-align:center;
+  transform:translateY(26px) scale(.96);
+  transition:transform .35s cubic-bezier(.2,.9,.3,1.2);
+  box-shadow:0 0 70px rgba(255,194,28,.35);
+  max-height:92vh;overflow-y:auto;
+}
+.overlay.show .modal{transform:translateY(0) scale(1)}
+.modal .m-logo{height:42px;margin:0 auto 8px;width:auto}
+.modal h2{
+  font-family:'Alfa Slab One',serif;text-transform:uppercase;font-weight:400;
+  font-size:30px;line-height:1;margin-top:6px;
+  color:var(--gold);
+  -webkit-text-stroke:1px #7a0000;
+  text-shadow:0 3px 0 #5a0000;
+}
+.modal .prize{
+  font-family:'Alfa Slab One',serif;text-transform:uppercase;font-weight:400;
+  font-size:36px;line-height:1;margin-top:10px;
+  color:var(--gold);
+  -webkit-text-stroke:1.5px #7a0000;
+  text-shadow:0 4px 0 #5a0000, 0 0 26px rgba(255,194,28,.5);
+}
+.modal .prize small{display:block;font-size:.58em;-webkit-text-stroke:.5px #7a0000;margin-top:4px}
+.modal .note{font-size:16px;font-weight:700;line-height:1.4;color:#ffe9a8;margin-top:12px}
+.timer{margin-top:12px;font-size:15px;font-weight:700;color:#ff8f8f}
+.timer b{font-variant-numeric:tabular-nums;color:#ff6b6b;font-size:17px}
+.modal .cta{margin-top:14px;animation:ctapulse 1.4s ease-in-out infinite}
+.modal .small{margin-top:10px;font-size:11px;color:rgba(255,255,255,.45);line-height:1.55}
+
+/* ---------- coin burst ---------- */
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:65;overflow:hidden}
+.confetti i{position:absolute;border-radius:50%;animation:burst cubic-bezier(.15,.6,.4,1) forwards}
+@keyframes burst{
+  0%{transform:translate(0,0) scale(.5);opacity:1}
+  70%{opacity:1}
+  100%{transform:translate(var(--dx),var(--dy)) rotate(720deg) scale(1);opacity:0}
+}
+
+/* ---------- sound toggle ---------- */
+.sound{
+  position:fixed;top:72px;right:10px;z-index:40;
+  width:40px;height:40px;border-radius:50%;
+  border:1px solid var(--gold-deep);
+  background:rgba(0,0,0,.75);
+  color:var(--gold);font-size:17px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;
+}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="strip">GOLDEN TIGER CASINO&reg; OFFICIAL PROMOTION</div>
+<div class="topbar">
+  <img src="assets/golden-tiger-logo.webp" alt="Golden Tiger Casino Rewards">
+</div>
+
+<button class="sound" id="soundBtn" aria-label="Toggle sound">🔊</button>
+
+<div class="wrap">
+
+  <!-- OFFER + GAME -->
+  <div class="offer-eyebrow">Welcome Offer:</div>
+  <h1>Pick a Chest<span class="line2">Win Your Bonus</span></h1>
+  <p class="sub">One chest hides the <b>100% MATCH BONUS UP TO $500</b>.<br>You have 3 golden keys — good luck! 🍀</p>
+
+  <div class="chances">
+    <span class="label">Golden Keys</span>
+    <div class="keys">
+      <span class="key" id="k1"></span>
+      <span class="key" id="k2"></span>
+      <span class="key" id="k3"></span>
+    </div>
+  </div>
+
+  <div class="status" id="status">Tap any chest to use your first key 👇</div>
+
+  <div class="gridframe" id="gridframe">
+    <div class="grid" id="grid"></div>
+  </div>
+
+  <div class="rule"></div>
+
+  <!-- VIDEO (moved below game) -->
+  <section>
+    <div class="sec-title">Why Players Choose Golden Tiger</div>
+    <div class="hero-video">
+      <video autoplay muted loop playsinline preload="metadata" poster="assets/video-poster.jpg">
+        <source src="assets/promo-video.mp4" type="video/mp4">
+      </video>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section>
+    <div class="sec-title">Trusted Online Casino</div>
+    <div class="banner"><img src="assets/excellent-mark.webp" alt="Our players say excellent — 5 stars" loading="lazy"></div>
+    <img src="assets/RTP-guarantee.webp" alt="RTP Guarantee" style="margin:14px auto 0;max-width:88%" loading="lazy">
+  </section>
+
+  <!-- MILLIONAIRES -->
+  <section>
+    <div class="sec-title">Real Winners. Real Millions.</div>
+    <div class="carousel" id="carousel">
+      <img src="assets/millionaire-1.webp" class="active" alt="R.H. won $10 million">
+      <img src="assets/millionaire-2.webp" alt="J.T. won $8.3 million" loading="lazy">
+      <img src="assets/millionaire-3.webp" alt="D.H. won $4.4 million" loading="lazy">
+      <img src="assets/millionaire-4.webp" alt="S.M. won $2.4 million" loading="lazy">
+      <img src="assets/millionaire-5.webp" alt="S.B. won $1 million" loading="lazy">
+    </div>
+    <div class="dots" id="dots"></div>
+    <a class="cta mid" href="#" data-cta>CLAIM YOUR $500 BONUS</a>
+  </section>
+
+  <!-- MORE REWARDS -->
+  <section>
+    <div class="banner"><img src="assets/more-rewards.webp" alt="Golden Tiger Casino gives you more" loading="lazy"></div>
+  </section>
+
+  <!-- POPULAR GAMES (compact rows) -->
+  <section>
+    <div class="sec-title">Most Popular Games</div>
+    <div class="games-row">
+      <img src="assets/slot-1.webp" alt="Amazing Builder Dragons" loading="lazy">
+      <img src="assets/slot-3.webp" alt="Boomstick Bill 3" loading="lazy">
+      <img src="assets/slot-4.webp" alt="Raging Gods Olympus 2" loading="lazy">
+      <img src="assets/slot-5.webp" alt="Cashingo Rewards" loading="lazy">
+    </div>
+    <div class="games-row">
+      <img src="assets/slot-6.webp" alt="Noodle Riches" loading="lazy">
+      <img src="assets/slot-8.webp" alt="Drum Frenzy" loading="lazy">
+      <img src="assets/slot-9.webp" alt="Bison Ridge" loading="lazy">
+      <img src="assets/slot-11.webp" alt="Wolf Unleashed" loading="lazy">
+    </div>
+  </section>
+
+  <!-- NEW RELEASES (compact row) -->
+  <section>
+    <div class="sec-title">New Releases</div>
+    <div class="games-row">
+      <img src="assets/newslot-1.webp" alt="Reels Avenue" loading="lazy">
+      <img src="assets/newslot-2.webp" alt="Wild Tomb" loading="lazy">
+      <img src="assets/newslot-3.webp" alt="Happy Dragon" loading="lazy">
+      <img src="assets/newslot-4.webp" alt="Big Bass Raceday Repeat" loading="lazy">
+    </div>
+  </section>
+
+  <!-- LIVE CASINO (compact rows) -->
+  <section>
+    <div class="sec-title">Live Casino — Real Dealers</div>
+    <div class="games-row">
+      <img src="assets/live-games-1.webp" alt="Live Blackjack" loading="lazy">
+      <img src="assets/live-games-5.webp" alt="Live Baccarat" loading="lazy">
+      <img src="assets/live-games-6.webp" alt="Fortune Roulette" loading="lazy">
+      <img src="assets/live-games-7.webp" alt="Mega Wheel" loading="lazy">
+    </div>
+    <div class="games-row">
+      <img src="assets/live-games-2.webp" alt="Sweet Bonanza Candyland" loading="lazy">
+      <img src="assets/live-games-10.webp" alt="Boom City" loading="lazy">
+      <img src="assets/live-games-11.webp" alt="Jacks or Better" loading="lazy">
+      <img src="assets/live-games-12.webp" alt="Andar Bahar" loading="lazy">
+    </div>
+    <div class="seemore">▼ 550+ MORE GAMES INSIDE ▼</div>
+    <a class="cta mid" href="#" data-cta>PLAY NOW — DOUBLE YOUR DEPOSIT</a>
+  </section>
+
+</div>
+
+<footer>
+  19+ (18+ in AB, MB &amp; QC). New Canadian players only. Not available in Ontario. Minimum deposit and wagering requirements apply — full terms &amp; conditions on the next page. Please play responsibly — help is available at your provincial problem-gambling helpline. &copy; 2026 Golden Tiger Casino.
+</footer>
+
+<!-- WIN MODAL -->
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <img class="m-logo" src="assets/golden-tiger-logo.webp" alt="Golden Tiger Casino">
+    <h2>You Won!</h2>
+    <div class="prize">100% Match<small>Bonus up to $500</small></div>
+    <p class="note">Your third golden key opened the jackpot chest. Register now and your first deposit is instantly doubled.</p>
+    <div class="timer">Bonus reserved for <b id="clock">10:00</b></div>
+    <a class="cta" href="#" data-cta>PLAY NOW</a>
+    <p class="small">19+ (18+ in AB, MB &amp; QC). New Canadian players only, excl. Ontario. T&amp;Cs apply. Play responsibly.</p>
+  </div>
+</div>
+<div class="flash" id="flash"></div>
+<div class="confetti" id="confetti"></div>
+
+<script>
+(function(){
+  var OFFER_URL = "https://gt2.rea-cr.com/rea/pop/en/gt/19/?ampSessionId=&btag5amplitude=&v=0&aff_id=9735_87526_43063_4408_57_301_3-{{campaign.id}}|new_lander|{{ad.id}}|4172541f-59ab-41f8-b8f8-61a37e343720||&seg=87526&pop_up=1&url=/rea/brw/gt/19&lid=205318&opt=0";
+  var ctas = document.querySelectorAll('[data-cta]');
+  for (var c = 0; c < ctas.length; c++) ctas[c].href = OFFER_URL;
+
+  /* ============ SOUND ENGINE ============ */
+  var soundOn = true, actx = null;
+  function ctx(){
+    if (!actx){
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) actx = new AC();
+    }
+    if (actx && actx.state === 'suspended') actx.resume();
+    return actx;
+  }
+  function tone(freq, start, dur, type, vol, endFreq){
+    var a = ctx(); if (!a) return;
+    var o = a.createOscillator(), g = a.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(freq, a.currentTime + start);
+    if (endFreq) o.frequency.exponentialRampToValueAtTime(endFreq, a.currentTime + start + dur);
+    g.gain.setValueAtTime(0.0001, a.currentTime + start);
+    g.gain.exponentialRampToValueAtTime(vol || 0.25, a.currentTime + start + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + start + dur);
+    o.connect(g); g.connect(a.destination);
+    o.start(a.currentTime + start);
+    o.stop(a.currentTime + start + dur + 0.05);
+  }
+  function noiseHit(start, dur, vol, hp){
+    var a = ctx(); if (!a) return;
+    var len = Math.max(1, a.sampleRate * dur);
+    var buf = a.createBuffer(1, len, a.sampleRate);
+    var d = buf.getChannelData(0);
+    for (var i=0;i<len;i++) d[i] = (Math.random()*2-1) * (1 - i/len);
+    var src = a.createBufferSource(); src.buffer = buf;
+    var g = a.createGain(); g.gain.value = vol || 0.12;
+    var f = a.createBiquadFilter(); f.type = hp === false ? 'lowpass' : 'highpass';
+    f.frequency.value = hp === false ? 300 : 3000;
+    src.connect(f); f.connect(g); g.connect(a.destination);
+    src.start(a.currentTime + start);
+  }
+  /* accelerating drumroll: ticks getting faster over `dur` seconds */
+  function drumroll(dur, intense){
+    if (!soundOn) return;
+    var t = 0, gap = 0.11;
+    while (t < dur){
+      noiseHit(t, 0.04, intense ? 0.14 : 0.09, false);
+      tone(140 + Math.random()*40, t, 0.05, 'triangle', intense ? 0.12 : 0.07);
+      gap = Math.max(0.035, gap * 0.9);
+      t += gap;
+    }
+    /* rising tension pad */
+    tone(200, 0, dur, 'sine', intense ? 0.09 : 0.05, intense ? 520 : 380);
+  }
+  function missSound(){
+    if (!soundOn) return;
+    tone(220, 0.02, 0.22, 'triangle', 0.24, 160);
+    tone(165, 0.26, 0.4, 'triangle', 0.24, 105);
+  }
+  function slamSound(){
+    if (!soundOn) return;
+    noiseHit(0, 0.18, 0.3, false);
+    tone(90, 0, 0.3, 'sine', 0.35, 45);
+    tone(60, 0.02, 0.35, 'square', 0.12, 40);
+  }
+  function glowSound(){
+    if (!soundOn) return;
+    /* angelic shimmer as gold light spills out */
+    tone(880, 0, 0.5, 'sine', 0.1, 1320);
+    tone(1320, 0.08, 0.45, 'sine', 0.07, 1760);
+    for (var j=0;j<5;j++) tone(2000 + Math.random()*1200, 0.1 + j*0.06, 0.15, 'sine', 0.045);
+  }
+  function winSound(){
+    if (!soundOn) return;
+    /* impact */
+    noiseHit(0, 0.12, 0.2, false);
+    tone(130, 0, 0.25, 'sine', 0.3, 70);
+    /* fanfare */
+    var notes = [523, 659, 784, 1047, 1319, 1568];
+    for (var i=0;i<notes.length;i++){
+      tone(notes[i], 0.15 + i*0.1, 0.34, 'triangle', 0.26);
+      tone(notes[i]*2, 0.15 + i*0.1, 0.22, 'sine', 0.09);
+    }
+    /* coin rain */
+    for (var j=0;j<16;j++){
+      tone(1700 + Math.random()*1900, 0.65 + j*0.07, 0.13, 'sine', 0.06);
+      noiseHit(0.65 + j*0.085, 0.05, 0.05);
+    }
+    /* triumphant sustained chord */
+    tone(1047, 1.5, 1.1, 'triangle', 0.22);
+    tone(1319, 1.5, 1.1, 'triangle', 0.18);
+    tone(1568, 1.5, 1.1, 'triangle', 0.16);
+    tone(523, 1.5, 1.1, 'sine', 0.14);
+  }
+  var soundBtn = document.getElementById('soundBtn');
+  soundBtn.addEventListener('click', function(){
+    soundOn = !soundOn;
+    soundBtn.textContent = soundOn ? '🔊' : '🔇';
+    if (soundOn) tone(880, 0, 0.1, 'sine', 0.15);
+  });
+
+  /* ============ CHEST ART ============ */
+  var closedChest = '<svg viewBox="0 0 64 64"><defs><linearGradient id="w1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c2020"/><stop offset="1" stop-color="#5c0d0d"/></linearGradient></defs><rect x="8" y="26" width="48" height="28" rx="4" fill="url(#w1)" stroke="#3a0505" stroke-width="2"/><path d="M8 30 Q8 14 32 14 Q56 14 56 30 v4 H8z" fill="url(#w1)" stroke="#3a0505" stroke-width="2"/><rect x="8" y="32" width="48" height="4" fill="#ffc21c"/><rect x="12" y="26" width="3" height="28" fill="#ffc21c" opacity=".7"/><rect x="49" y="26" width="3" height="28" fill="#ffc21c" opacity=".7"/><rect x="27" y="30" width="10" height="14" rx="2" fill="#ffc21c" stroke="#b87700" stroke-width="1.5"/><circle cx="32" cy="37" r="2.2" fill="#5c0d0d"/></svg>';
+  var crackedChest = '<svg viewBox="0 0 64 64"><defs><linearGradient id="w2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9c2020"/><stop offset="1" stop-color="#5c0d0d"/></linearGradient></defs><ellipse cx="32" cy="30" rx="20" ry="8" fill="#ffe066" opacity=".95"/><rect x="8" y="28" width="48" height="26" rx="4" fill="url(#w2)" stroke="#3a0505" stroke-width="2"/><path d="M8 26 Q8 12 32 12 Q56 12 56 26 v2 H8z" fill="url(#w2)" stroke="#3a0505" stroke-width="2" transform="rotate(-7 32 20)"/><rect x="8" y="30" width="48" height="4" fill="#ffc21c"/><rect x="27" y="30" width="10" height="12" rx="2" fill="#ffc21c" stroke="#b87700" stroke-width="1.5"/></svg>';
+  var emptyChest  = '<svg viewBox="0 0 64 64" opacity="0.55"><rect x="8" y="30" width="48" height="24" rx="4" fill="#4a1010" stroke="#2a0505" stroke-width="2"/><path d="M6 26 Q6 10 30 12 L58 10 Q60 24 54 26 L10 30z" fill="#3a0b0b" stroke="#2a0505" stroke-width="2" transform="rotate(-14 32 20)"/><ellipse cx="32" cy="44" rx="16" ry="5" fill="#120202"/></svg>';
+  var goldChest   = '<svg viewBox="0 0 64 64"><rect x="8" y="30" width="48" height="24" rx="4" fill="#7a1515" stroke="#3a0505" stroke-width="2"/><path d="M6 24 Q6 8 30 10 L58 8 Q60 22 54 24 L10 28z" fill="#8c1a1a" stroke="#3a0505" stroke-width="2" transform="rotate(-18 32 18)"/><ellipse cx="32" cy="40" rx="17" ry="7" fill="#ffc21c"/><circle cx="24" cy="37" r="4" fill="#ffe066"/><circle cx="34" cy="35" r="5" fill="#ffe066"/><circle cx="42" cy="38" r="3.5" fill="#ffe066"/><path d="M32 16 l2.4 5.4 5.8.5-4.4 3.9 1.3 5.7-5.1-3-5.1 3 1.3-5.7-4.4-3.9 5.8-.5z" fill="#ffe066"/></svg>';
+
+  /* ============ GAME ============ */
+  var grid = document.getElementById('grid');
+  var gridframe = document.getElementById('gridframe');
+  var status = document.getElementById('status');
+  var clicks = 0, locked = false;
+
+  for (var i = 0; i < 9; i++){
+    var b = document.createElement('button');
+    b.className = 'chest pulse';
+    b.setAttribute('aria-label','Chest ' + (i+1));
+    b.innerHTML = closedChest + '<span class="tag"></span>';
+    b.addEventListener('click', onPick);
+    grid.appendChild(b);
+  }
+
+  function useKey(n){ document.getElementById('k'+n).classList.add('used'); }
+  function setStatus(cls, text){
+    status.className = 'status ' + cls;
+    status.textContent = text;
+    void status.offsetWidth;
+    status.classList.add('pop');
+  }
+  function dimOthers(active, on){
+    var all = grid.children;
+    for (var i=0;i<all.length;i++){
+      if (all[i] !== active && !all[i].classList.contains('opened')){
+        all[i].classList.toggle('dimmed', on);
+      }
+    }
+  }
+
+  function onPick(e){
+    if (locked) return;
+    var chest = e.currentTarget;
+    if (chest.classList.contains('opened')) return;
+    locked = true;
+    clicks++;
+    useKey(clicks);
+    chest.classList.remove('pulse');
+    dimOthers(chest, true);
+
+    var suspense = clicks === 3 ? 1900 : (clicks === 2 ? 1600 : 1200);
+    drumroll(suspense/1000, clicks === 3);
+    chest.classList.add(clicks === 3 ? 'rattle-hard' : 'rattle');
+    if (clicks === 3) gridframe.classList.add('hot');
+    setStatus('tension', clicks === 1 ? 'Opening the lock\u2026 🔑'
+      : clicks === 2 ? 'The lid is moving\u2026 something\u2019s inside\u2026'
+      : '\ud83d\udd25 FINAL KEY\u2026 the whole room is shaking\u2026');
+    if (navigator.vibrate) navigator.vibrate([40,60,40,60,40]);
+
+    setTimeout(function(){
+      chest.classList.remove('rattle','rattle-hard');
+
+      if (clicks === 1){
+        /* plain miss */
+        chest.classList.add('opened');
+        chest.innerHTML = emptyChest + '<span class="tag empty">EMPTY</span>';
+        missSound();
+        setStatus('miss', 'Empty! Don\u2019t give up \u2014 2 golden keys left. Pick again!');
+        if (navigator.vibrate) navigator.vibrate(90);
+        dimOthers(chest, false);
+        locked = false;
+
+      } else if (clicks === 2){
+        /* NEAR MISS: lid cracks, gold light spills, then SLAMS shut */
+        chest.innerHTML = crackedChest + '<span class="tag"></span>';
+        chest.classList.add('glowing');
+        glowSound();
+        setStatus('tension', '\u2728 GOLD! You can see it glowing inside\u2026');
+        setTimeout(function(){
+          chest.classList.remove('glowing');
+          chest.classList.add('slam','opened');
+          chest.innerHTML = emptyChest + '<span class="tag empty">SLAMMED SHUT</span>';
+          slamSound();
+          if (navigator.vibrate) navigator.vibrate([30,30,160]);
+          setStatus('miss', '\ud83d\ude31 It SLAMMED shut! One key left \u2014 the bonus is SO close\u2026');
+          dimOthers(chest, false);
+          locked = false;
+        }, 1200);
+
+      } else {
+        /* WIN: flash + shake + eruption */
+        chest.classList.add('opened','winner');
+        chest.innerHTML = goldChest + '<span class="tag prize">$500 BONUS!</span>';
+        winSound();
+        document.getElementById('flash').classList.add('go');
+        document.body.classList.add('shake-hard');
+        setStatus('win', '\ud83c\udf89 JACKPOT! You found the $500 bonus chest!');
+        if (navigator.vibrate) navigator.vibrate([120,50,120,50,260]);
+        burstFrom(chest);
+        setTimeout(function(){ document.body.classList.remove('shake-hard'); }, 600);
+        setTimeout(function(){
+          document.getElementById('overlay').classList.add('show');
+          startTimer(600);
+        }, 1700);
+      }
+    }, suspense);
+  }
+
+  /* coins explode outward FROM the winning chest */
+  function burstFrom(el){
+    var box = document.getElementById('confetti');
+    var r = el.getBoundingClientRect();
+    var cx = r.left + r.width/2, cy = r.top + r.height/2;
+    for (var i = 0; i < 70; i++){
+      var p = document.createElement('i');
+      var size = 8 + Math.random()*11;
+      var ang = Math.random() * Math.PI * 2;
+      var dist = 90 + Math.random()*260;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.left = cx + 'px';
+      p.style.top = cy + 'px';
+      p.style.setProperty('--dx', (Math.cos(ang)*dist) + 'px');
+      p.style.setProperty('--dy', (Math.sin(ang)*dist - 120) + 'px');
+      p.style.background = Math.random() > 0.3
+        ? 'radial-gradient(circle at 35% 30%,#ffe066,#ffc21c 60%,#b87700)'
+        : (Math.random() > 0.5 ? '#c40000' : '#ffffff');
+      p.style.animationDuration = (0.9 + Math.random()*1.1) + 's';
+      box.appendChild(p);
+    }
+    /* second wave raining down */
+    setTimeout(function(){
+      for (var i = 0; i < 30; i++){
+        var p = document.createElement('i');
+        var size = 7 + Math.random()*9;
+        p.style.width = size + 'px';
+        p.style.height = size + 'px';
+        p.style.left = Math.random()*100 + 'vw';
+        p.style.top = '-16px';
+        p.style.setProperty('--dx', (Math.random()*60-30) + 'px');
+        p.style.setProperty('--dy', '110vh');
+        p.style.background = 'radial-gradient(circle at 35% 30%,#ffe066,#ffc21c 60%,#b87700)';
+        p.style.animationDuration = (1.8 + Math.random()*1.6) + 's';
+        box.appendChild(p);
+      }
+    }, 500);
+    setTimeout(function(){ box.innerHTML=''; }, 5500);
+  }
+
+  function startTimer(seconds){
+    var el = document.getElementById('clock');
+    var t = seconds;
+    var iv = setInterval(function(){
+      t--;
+      if (t <= 0){ t = 0; clearInterval(iv); }
+      var m = Math.floor(t/60), s = t % 60;
+      el.textContent = m + ':' + (s < 10 ? '0' : '') + s;
+    }, 1000);
+  }
+
+  /* ============ MILLIONAIRES CAROUSEL ============ */
+  var car = document.getElementById('carousel');
+  var slides = car.getElementsByTagName('img');
+  var dotsBox = document.getElementById('dots');
+  var cur = 0;
+  for (var d = 0; d < slides.length; d++){
+    var dot = document.createElement('i');
+    if (d === 0) dot.className = 'on';
+    dotsBox.appendChild(dot);
+  }
+  setInterval(function(){
+    slides[cur].classList.remove('active');
+    dotsBox.children[cur].classList.remove('on');
+    cur = (cur + 1) % slides.length;
+    slides[cur].classList.add('active');
+    dotsBox.children[cur].classList.add('on');
+  }, 3500);
+})();
+</script>
+</body>
+</html>
